@@ -7,10 +7,12 @@ set +x
 
 main() {
 while IFS= read -r line; do
-    echo "$line"
+    echo find_ip $line
 done < /var/log/syslog
 }
 
 find_ip() {
     echo "$1" | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}'
 }
+
+main
